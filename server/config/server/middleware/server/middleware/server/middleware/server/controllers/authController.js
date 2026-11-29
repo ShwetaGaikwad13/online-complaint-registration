@@ -1,8 +1,7 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
-const User = require('../../../../../../../../server/server/config/server/models/User');
-const Agent = require('../../../../../../../../server/server/config/server/models/Agent');
-
+const User = require('../../../../../../../../../server/server/config/server/models/User');
+const Agent = require('../../../../../../../../../server/server/config/server/models/Agent');
 const signToken = (id, role) =>
   jwt.sign({ id, role }, process.env.JWT_SECRET, { expiresIn: '7d' });
 
