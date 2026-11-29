@@ -8,8 +8,7 @@ function App() {
   const [category, setCategory] = useState('Technical');
   const [description, setDescription] = useState('');
 
-  const API_URL = 'http://localhost:5000/api/complaints';
-
+  const API_URL = 'https://online-complaint-backend-gcbn.onrender.com/api/complaints';
   useEffect(() => {
     fetchComplaints();
   }, []);
