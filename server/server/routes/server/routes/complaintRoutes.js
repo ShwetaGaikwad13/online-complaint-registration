@@ -1,4 +1,3 @@
-const router = require('express').Router();
 const {
   createComplaint,
   getMyComplaints,
@@ -7,11 +6,10 @@ const {
   updateComplaintStatus,
   deleteComplaint,
   addMessage,
-} = require('../controllers/complaintController');
-const { protect, authorizeRoles } = require('../middleware/authMiddleware');
-const validate = require('../middleware/validateMiddleware');
-const { complaintRules } = require('../validators/rules');
-
+} = require('../../../../server/config/server/middleware/server/middleware/server/middleware/server/controllers/server/controllers/complaintController');
+const { protect, authorizeRoles } = require('../../../../server/config/server/middleware/authMiddleware');
+const validate = require('../../../../server/config/server/middleware/server/middleware/validateMiddleware');
+const { complaintRules } = require('../../../../server/config/server/middleware/server/middleware/server/middleware/server/validators/rules');
 router.post('/', protect, authorizeRoles('USER'), complaintRules, validate, createComplaint);
 router.get('/my', protect, authorizeRoles('USER'), getMyComplaints);
 router.get('/assigned', protect, authorizeRoles('AGENT'), getAssignedComplaints);
