@@ -23,8 +23,8 @@ app.use(express.json());
 // API Routes
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/complaints', require('../../server/server/routes/server/routes/complaintRoutes'));
-app.use('/api/admin', require('./routes/adminRoutes'));
-app.use('/api/feedback', require('./routes/feedbackRoutes'));
+app.use('/api/admin', require('../../server/server/routes/server/routes/server/routes/adminRoutes'));
+app.use('/api/feedback', require('../../server/server/routes/server/routes/server/routes/server/routes/feedbackRoutes'));
 
 // Server health check route
 app.get('/api/health', (req, res) => {
