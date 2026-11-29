@@ -1,8 +1,9 @@
 const Complaint = require('../../../../../../../../../../../../server/server/server/config/server/models/server/models/Complaint');
-const sendMail = require('../../../../../../../../../../../../server/config/mailer');
+const sendMail = require('../../../../../../../../../../../../config/mailer');
 
 const canAccessComplaint = (complaint, user) => {
-  const isOwner = complaint.userId.toString() === user._id.toString();
+  if (!user) return false;
+  const isOwner = complaint.userId && complaint.userId.toString() === user._id.toString();
   const isAgent =
     complaint.assignedAgentId &&
     complaint.assignedAgentId.toString() === user._id.toString();
@@ -13,21 +14,37 @@ const canAccessComplaint = (complaint, user) => {
 exports.createComplaint = async (req, res, next) => {
   try {
     const { title, description, category, attachments } = req.body;
-    const complaint = await Complaint.create({
-      userId: req.user._id,
+    const complaintData = {
       title,
       description,
       category,
       attachments: attachments || [],
-    });
+    };
 
-    await sendEmail({
-      to: req.user.email,
-      subject: `Complaint Registered: ${complaint.title}`,
-      text: `Your complaint (ID: ${complaint._id}) has been submitted with status "${complaint.status}".`,
-    });
+    if (req.user && req.user._id) {
+      complaintData.userId = req.user._id;
+    }
+
+    const complaint = await Complaint.create(complaintData);
+
+    if (req.user && req.user.email && typeof sendMail === 'function') {
+      await sendMail({
+        to: req.user.email,
+        subject: `Complaint Registered: ${complaint.title}`,
+        text: `Your complaint (ID: ${complaint._id}) has been submitted with status "${complaint.status}".`,
+      });
+    }
 
     res.status(201).json(complaint);
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.getAllComplaints = async (req, res, next) => {
+  try {
+    const complaints = await Complaint.find().sort({ createdAt: -1 });
+    res.json(complaints);
   } catch (err) {
     next(err);
   }
@@ -101,11 +118,13 @@ exports.updateComplaintStatus = async (req, res, next) => {
     complaint.status = status;
     await complaint.save();
 
-    await sendEmail({
-      to: complaint.userId.email,
-      subject: `Complaint Status Updated: ${complaint.title}`,
-      text: `Hello ${complaint.userId.name}, your complaint status is now "${status}".`,
-    });
+    if (complaint.userId && complaint.userId.email && typeof sendMail === 'function') {
+      await sendMail({
+        to: complaint.userId.email,
+        subject: `Complaint Status Updated: ${complaint.title}`,
+        text: `Hello ${complaint.userId.name}, your complaint status is now "${status}".`,
+      });
+    }
 
     res.json(complaint);
   } catch (err) {
@@ -121,8 +140,8 @@ exports.deleteComplaint = async (req, res, next) => {
       throw new Error('Complaint not found');
     }
 
-    const isOwner = complaint.userId.toString() === req.user._id.toString();
-    const isAdmin = req.user.role === 'ADMIN';
+    const isOwner = complaint.userId && complaint.userId.toString() === req.user._id.toString();
+    const isAdmin = req.user && req.user.role === 'ADMIN';
     if (!isOwner && !isAdmin) {
       res.status(403);
       throw new Error('Not authorized to delete this complaint');
