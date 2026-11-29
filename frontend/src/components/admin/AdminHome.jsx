@@ -6,7 +6,9 @@ import AccordionAdmin from './AccordionAdmin';
 import UserInfo from './UserInfo';
 import AgentInfo from './AgentInfo';
 
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+const API_URL =
+  process.env.REACT_APP_API_URL ||
+  'https://online-complaint-backend-gcbn.onrender.com/api';
 
 function AdminHome({ user }) {
   const [complaints, setComplaints] = useState([]);
