@@ -1,7 +1,7 @@
-const Complaint = require('../../../../../../../../../../../../../server/server/server/config/server/models/server/models/Complaint');
-const Agent = require('../../../../../../../../../../../../../server/server/server/config/server/models/server/models/server/models/Agent');
-const User = require('../../../../../../../../../../../../../server/server/server/config/server/models/User');
-const Feedback = require('../../../../../../../../../../../../../server/server/server/config/server/models/server/models/server/models/server/models/Feedback');
+const Complaint = require('../../../../../../../../../../../../../../server/server/server/config/server/models/server/models/Complaint');
+const Agent = require('../../../../../../../../../../../../../../server/server/server/config/server/models/server/models/server/models/Agent');
+const User = require('../../../../../../../../../../../../../../server/server/server/config/server/models/User');
+const Feedback = require('../../../../../../../../../../../../../../server/server/server/config/server/models/server/models/server/models/server/models/Feedback');
 
 exports.getAllComplaints = async (req, res, next) => {
   try {
