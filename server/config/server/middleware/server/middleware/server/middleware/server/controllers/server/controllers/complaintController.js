@@ -1,5 +1,5 @@
 const Complaint = require('../../../../../../../../../../../../server/server/server/config/server/models/server/models/Complaint');
-const sendEmail = require('../config/mailer');
+const sendMail = require('../../../../../../../../../../../../server/config/mailer');
 
 const canAccessComplaint = (complaint, user) => {
   const isOwner = complaint.userId.toString() === user._id.toString();
