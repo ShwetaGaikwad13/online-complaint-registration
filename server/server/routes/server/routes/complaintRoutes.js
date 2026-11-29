@@ -1,7 +1,7 @@
-
-  const router = require('express').Router();
+const router = require('express').Router();
 const {
   createComplaint,
+  getAllComplaints,
   getMyComplaints,
   getAssignedComplaints,
   getComplaintById,
@@ -13,6 +13,7 @@ const { protect, authorizeRoles } = require('../../../../../server/config/server
 const validate = require('../../../../../server/config/server/middleware/server/middleware/validateMiddleware');
 const { complaintRules } = require('../../../../../server/config/server/middleware/server/middleware/server/middleware/server/validators/rules');
 
+router.get('/', getAllComplaints);
 router.post('/', complaintRules, validate, createComplaint);
 router.get('/my', protect, authorizeRoles('USER'), getMyComplaints);
 router.get('/assigned', protect, authorizeRoles('AGENT'), getAssignedComplaints);
