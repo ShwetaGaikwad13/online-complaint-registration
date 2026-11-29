@@ -2,7 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
-const connectDB = require('./server/config/db')
+const connectDB = require('./server/config/db');
 const errorMiddleware = require('../config/server/middleware/server/middleware/server/middleware/errorMiddleware');
 
 const app = express();
@@ -32,7 +32,7 @@ app.get('/api/health', (req, res) => {
 });
 
 // Centralized Error Handler (sabse neeche)
-app.use(errorHandler);
+app.use(errorMiddleware);
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
