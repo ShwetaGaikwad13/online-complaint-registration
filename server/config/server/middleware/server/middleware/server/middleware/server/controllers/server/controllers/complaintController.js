@@ -1,4 +1,4 @@
-const Complaint = require('../../../../../../../../../../../server/server/server/config/server/models/server/models/Complaint');
+const Complaint = require('../../../../../../../../../../../../server/server/server/config/server/models/server/models/Complaint');
 const sendEmail = require('../config/mailer');
 
 const canAccessComplaint = (complaint, user) => {
