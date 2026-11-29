@@ -1,3 +1,4 @@
+
 const router = require('express').Router();
 const {
   getAllComplaints,
@@ -5,8 +6,8 @@ const {
   getAllAgents,
   assignAgent,
   getAnalytics,
-} = require('../controllers/adminController');
-const { protect, authorizeRoles } = require('../middleware/authMiddleware');
+} = require('../../../../../../../server/config/server/middleware/server/middleware/server/middleware/server/controllers/server/controllers/server/controllers/adminController');
+const { protect, authorizeRoles } = require('../../../../../../../server/config/server/middleware/authMiddleware');
 
 router.use(protect, authorizeRoles('ADMIN'));
 router.get('/complaints', getAllComplaints);
