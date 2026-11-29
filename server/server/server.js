@@ -22,7 +22,7 @@ app.use(express.json());
 
 // API Routes
 app.use('/api/auth', require('./routes/authRoutes'));
-app.use('/api/complaints', require('./routes/complaintRoutes'));
+app.use('/api/complaints', require('../../server/server/routes/server/routes/complaintRoutes'));
 app.use('/api/admin', require('./routes/adminRoutes'));
 app.use('/api/feedback', require('./routes/feedbackRoutes'));
 
