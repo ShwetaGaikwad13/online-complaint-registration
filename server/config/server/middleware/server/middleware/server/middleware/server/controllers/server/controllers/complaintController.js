@@ -1,5 +1,11 @@
 const Complaint = require('../../../../../../../../../../../../server/server/server/config/server/models/server/models/Complaint');
-const sendMail = require('../../../../../../../../../../../../config/mailer');
+
+let sendMail = null;
+try {
+  sendMail = require('../../../../../../../../../../../../server/config/mailer');
+} catch (_) {
+  sendMail = null;
+}
 
 const canAccessComplaint = (complaint, user) => {
   if (!user) return false;
