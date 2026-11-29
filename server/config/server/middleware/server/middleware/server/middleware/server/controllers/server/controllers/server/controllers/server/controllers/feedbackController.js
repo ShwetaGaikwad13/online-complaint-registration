@@ -1,5 +1,5 @@
-const Feedback = require('../models/Feedback');
-const Complaint = require('../models/Complaint');
+const Feedback = require('../../../../../../../../../../../../../../../../server/server/server/config/server/models/server/models/server/models/server/models/Feedback');
+const Complaint = require('../../../../../../../../../../../../../../../../server/server/server/config/server/models/server/models/Complaint');
 
 exports.submitFeedback = async (req, res, next) => {
   try {
