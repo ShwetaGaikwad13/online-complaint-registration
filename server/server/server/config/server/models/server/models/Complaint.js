@@ -9,13 +9,14 @@ const messageSchema = new mongoose.Schema({
 
 const complaintSchema = new mongoose.Schema(
   {
-    userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: false, default: null },
     assignedAgentId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
     title: { type: String, required: true, trim: true },
     description: { type: String, required: true, trim: true },
     category: {
       type: String,
-      enum: ['Technical', 'Billing', 'Service', 'General'],
+      enum: ['Technical', 'Billing', 'Service', 'Delivery', 'General', 'Other'],
+      default: 'General',
       required: true,
     },
     attachments: [{ type: String }],
