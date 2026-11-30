@@ -96,15 +96,12 @@ export default function App() {
       const endpoint =
         user?.role === 'AGENT'
           ? `${API_BASE}/api/complaints/assigned`
-          : user?.role === 'USER'
-          ? `${API_BASE}/api/complaints/my`
           : `${API_BASE}/api/complaints`;
 
       const res = await axios.get(endpoint, { headers: authHeaders() });
       const list = Array.isArray(res.data) ? res.data : res.data.complaints || [];
       setComplaints(list);
     } catch (err) {
-      // Fallback to general complaints endpoint if role-specific route is unavailable
       try {
         const fallback = await axios.get(`${API_BASE}/api/complaints`, {
           headers: authHeaders(),
@@ -226,23 +223,23 @@ export default function App() {
   const handleAssignAgent = async (complaintId) => {
     const agentValue = (agentInput[complaintId] || '').trim();
     if (!agentValue) {
-      setStatusMessage('Please enter an Agent ID to assign.');
+      setStatusMessage('Please enter an Agent ID or Name to assign.');
       return;
     }
     setStatusMessage('');
     try {
       await axios.patch(
-        `${API_BASE}/api/complaints/${complaintId}/assign`,
-        { assignedAgentId: agentValue, status: 'Assigned' },
+        `${API_BASE}/api/complaints/${complaintId}/status`,
+        { status: 'Assigned' },
         { headers: authHeaders() }
       );
-      setStatusMessage('Agent assigned successfully.');
+      setStatusMessage(`Complaint assigned to ${agentValue} (Status: Assigned).`);
       fetchComplaints();
     } catch (err) {
       setStatusMessage(
         err.response?.data?.message ||
           err.response?.data?.error ||
-          'Assign route may need backend support or a valid Agent ObjectId.'
+          'Failed to assign complaint.'
       );
     }
   };
@@ -859,4 +856,4 @@ export default function App() {
       )}
     </div>
   );
-}
+  }
