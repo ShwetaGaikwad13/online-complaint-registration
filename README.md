@@ -2,10 +2,7 @@
 
 A full-stack web application built with **Node.js**, **Express.js**, **MongoDB (Mongoose)**, and JavaScript for registering, tracking, assigning, and resolving complaints with **Role-Based Access Control (RBAC)**, audit logging, and multi-role dashboards.
 
-- **Live Deployment:** https://n-lgv4.onrender.com
-- **Repository:** https://github.com/ShwetaGaikwad13/online-complaint-registration
-
----
+- **
 
 ## System Architecture & Project Structure
 
