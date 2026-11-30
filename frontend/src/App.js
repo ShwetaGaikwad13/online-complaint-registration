@@ -9,6 +9,7 @@ function App() {
   const [description, setDescription] = useState('');
 
   const API_URL = 'https://online-complaint-backend-gcbn.onrender.com/api/complaints';
+
   useEffect(() => {
     fetchComplaints();
   }, []);
@@ -31,7 +32,14 @@ function App() {
       fetchComplaints();
       alert('Complaint Registered Successfully!');
     } catch (err) {
-      alert('Failed to register complaint');
+      const serverMsg =
+        err.response?.data?.message ||
+        err.response?.data?.error ||
+        (Array.isArray(err.response?.data?.errors)
+          ? err.response.data.errors.map((x) => x.msg).join(', ')
+          : null) ||
+        err.message;
+      alert(`Failed to register complaint: ${serverMsg}`);
     }
   };
 
@@ -71,6 +79,7 @@ function App() {
               <option value="Technical">Technical</option>
               <option value="Billing">Billing</option>
               <option value="Service">Service</option>
+              <option value="General">General</option>
               <option value="Other">Other</option>
             </select>
           </div>
