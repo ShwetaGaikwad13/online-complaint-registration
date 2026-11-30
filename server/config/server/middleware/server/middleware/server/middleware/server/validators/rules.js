@@ -16,7 +16,7 @@ exports.complaintRules = [
   body('title').trim().notEmpty().withMessage('Title is required'),
   body('description').trim().notEmpty().withMessage('Description is required'),
   body('category')
-    .isIn(['Technical', 'Billing', 'Service', 'General'])
+    .isIn(['Technical', 'Billing', 'Service', 'General', 'Other'])
     .withMessage('Invalid category'),
 ];
 
