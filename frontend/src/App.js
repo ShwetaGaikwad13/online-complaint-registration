@@ -43,14 +43,15 @@ function App() {
     }
   };
 
-  const updateStatus = async (id, status) => {
-    try {
-      await axios.put(`${API_URL}/${id}`, { status });
-      fetchComplaints();
-    } catch (err) {
-      console.error('Error updating status', err);
-    }
-  };
+   const updateStatus = async (id, status) => {
+  try {
+    await axios.patch(`${API_URL}/${id}/status`, { status });
+    fetchComplaints();
+  } catch (err) {
+    console.error('Error updating status', err);
+    alert(`Failed to update status: ${err.response?.data?.message || err.message}`);
+  }
+};
 
   return (
     <div className="container mt-4">
