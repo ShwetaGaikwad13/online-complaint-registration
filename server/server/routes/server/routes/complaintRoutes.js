@@ -18,7 +18,7 @@ router.post('/', complaintRules, validate, createComplaint);
 router.get('/my', protect, authorizeRoles('USER'), getMyComplaints);
 router.get('/assigned', protect, authorizeRoles('AGENT'), getAssignedComplaints);
 router.get('/:id', protect, getComplaintById);
-router.patch('/:id/status', protect, authorizeRoles('AGENT', 'ADMIN'), updateComplaintStatus);
+router.patch('/:id/status', updateComplaintStatus);
 router.delete('/:id', protect, authorizeRoles('USER', 'ADMIN'), deleteComplaint);
 router.post('/:id/messages', protect, addMessage);
 
