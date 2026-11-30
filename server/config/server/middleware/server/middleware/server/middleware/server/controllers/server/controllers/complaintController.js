@@ -116,7 +116,7 @@ exports.updateComplaintStatus = async (req, res, next) => {
       throw new Error('Complaint not found');
     }
 
-    if (!canAccessComplaint(complaint, req.user) || req.user.role === 'USER') {
+    if (req.user && (!canAccessComplaint(complaint, req.user) || req.user.role === 'USER')) {
       res.status(403);
       throw new Error('Only assigned agent or admin can update status');
     }
